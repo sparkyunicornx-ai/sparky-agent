@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sparky-agent"
+version = "0.3.0"
+description = "Verifiable community intelligence agent (LisnaAlGaib edition)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+  {name = "lisnaAlGaib"},
+]
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn>=0.23",
+  "pydantic>=2.5",
+  "pydantic-settings>=2.1",
+  "python-dotenv>=1.0",
+  "requests>=2.31",
+  "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+all = [
+  "faiss-cpu>=1.8.0",
+  "sentence-transformers>=2.2.2",
+  "openai>=1.40.0",
+  "anthropic>=0.34.0",
+  "cryptography>=41.0.0",
+  "prometheus-client>=0.20.0",
+  "orjson>=3.10.0",
+]
+local = [
+  "faiss-cpu>=1.8.0",
+  "sentence-transformers>=2.2.2",
+]
+cloud = [
+  "openai>=1.40.0",
+  "anthropic>=0.34.0",
+]
+signing = [
+  "cryptography>=41.0.0",
+]
+metrics = [
+  "prometheus-client>=0.20.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
